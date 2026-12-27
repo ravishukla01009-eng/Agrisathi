@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSathi | Farmer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <a class="brand" href="#home">
+            <span class="brand-icon">🌱</span> AgriSathi
+        </a>
+
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#weather">Weather</a>
+            <a href="#schedule">My Schedule</a>
+        </nav>
+
+        <button class="btn btn-outline" id="logoutBtn" type="button" hidden>
+            Logout
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">SMART FARMING • BETTER HARVEST</p>
+
+                <h1>
+                    Your farm,<br>
+                    <span>one simple dashboard.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Manage crop details, check weather updates and
+                    track important farming activities in one place.
+                </p>
+
+                <button class="btn btn-primary" id="getStartedBtn" type="button">
+                    Farmer Login / Register
+                </button>
+
+            </div>
+
+            <div class="hero-card">
+
+                <div class="sun">☀️</div>
+
+                <p class="hero-card-label">A better day to plan</p>
+
+                <h2>Grow with confidence.</h2>
+
+                <p>
+                    Keep your farming information organised
+                    with AgriSathi.
+                </p>
+
+                <div class="mini-stats">
+                    <div>
+                        <b>01</b>
+                        <small>My Farm</small>
+                    </div>
+
+                    <div>
+                        <b>02</b>
+                        <small>Weather</small>
+                    </div>
+
+                    <div>
+                        <b>03</b>
+                        <small>Schedule</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features section" id="features">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">WHAT YOU CAN DO</p>
+
+                <h2>Everything your farm needs</h2>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature">
+                    <span>👨‍🌾</span>
+                    <h3>Farmer Account</h3>
+                    <p>
+                        Create an account and verify your mobile
+                        number with OTP.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <span>🌾</span>
+                    <h3>Crop Details</h3>
+                    <p>
+                        Save crop name, area, sowing date
+                        and expected harvest.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <span>🌦️</span>
+                    <h3>Weather Updates</h3>
+                    <p>
+                        Check local weather information to
+                        plan farming activities.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <span>🗓️</span>
+                    <h3>Farm Schedule</h3>
+                    <p>
+                        Add tasks, set dates and mark
+                        activities as completed.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FARMER REGISTRATION -->
+        <section class="auth-wrap" id="authSection">
+
+            <div class="panel auth-panel">
+
+                <p class="eyebrow">FARMER ACCESS</p>
+
+                <h2 id="authTitle">Create your farmer account</h2>
+
+                <!-- REGISTRATION FORM -->
+                <form id="registerForm">
+
+                    <label>
+                        Full name
+
+                        <input
+                            id="farmerName"
+                            type="text"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Mobile number
+
+                        <input
+                            id="mobile"
+                            type="tel"
+                            inputmode="numeric"
+                            maxlength="10"
+                            placeholder="10-digit mobile number"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Village / City
+
+                        <input
+                            id="village"
+                            type="text"
+                            placeholder="Enter village or city"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Password
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Create password"
+                            minlength="6"
+                            required
+                        >
+                    </label>
+
+                    <button class="btn btn-primary full" type="submit">
+                        Send OTP
+                    </button>
+
+                </form>
+<!-- LOGIN FORM -->
+<form id="loginForm" hidden>
+
+    <label>
+        Mobile number
+        <input
+            id="loginMobile"
+            type="tel"
+            maxlength="10"
+            placeholder="Enter registered mobile number"
+            required
+        >
+    </label>
+
+    <label>
+        Password
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Enter your password"
+            required
+        >
+    </label>
+    <button
+    class="text-btn"
+    type="button"
+    id="forgotPasswordBtn"
+>
+    Forgot Password?
+</button>
+
+    <button class="btn btn-primary full" type="submit">
+        Login
+    </button>
+
+    <button
+        class="text-btn"
+        type="button"
+        id="showRegisterBtn"
+    >
+        Create new account
+    </button>
+
+</form>
+
+<p class="hint">
+    Already registered?
+    <button
+        class="text-btn"
+        type="button"
+        id="showLoginBtn"
+    >
+        Login here
+    </button>
+</p>
+
+                <!-- OTP VERIFICATION FORM -->
+                <form id="otpForm" hidden>
+
+                    <p class="hint">
+                        Demo mode: use OTP <b>123456</b>.
+                        Real SMS OTP will be connected through backend later.
+                    </p>
+
+                    <label>
+                        Enter OTP
+
+                        <input
+                            id="otp"
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="6"
+                            placeholder="6-digit OTP"
+                            required
+                        >
+                    </label>
+
+                    <button class="btn btn-primary full" type="submit">
+                        Verify & Continue
+                    </button>
+
+                    <button
+                        class="text-btn"
+                        type="button"
+                        id="backBtn"
+                    >
+                        Change mobile number
+                    </button>
+
+                </form>
+<!-- RESET PASSWORD FORM -->
+<form id="resetPasswordForm" hidden>
+
+    <p class="hint">
+        Reset your password using demo OTP: 123456
+    </p>
+
+    <label>
+        Registered mobile number
+        <input
+            id="resetMobile"
+            type="tel"
+            maxlength="10"
+            placeholder="Enter registered mobile number"
+            required
+        >
+    </label>
+
+    <label>
+        Enter OTP
+        <input
+            id="resetOtp"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="Enter OTP"
+            required
+        >
+    </label>
+
+    <label>
+        New password
+        <input
+            id="newPassword"
+            type="password"
+            minlength="6"
+            placeholder="Create new password"
+            required
+        >
+    </label>
+
+    <button class="btn btn-primary full" type="submit">
+        Reset Password
+    </button>
+
+    <button
+        class="text-btn"
+        type="button"
+        id="backToLoginBtn"
+    >
+        Back to Login
+    </button>
+
+</form>
+
+                <p
+                    class="form-message"
+                    id="authMessage"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FARMER DASHBOARD -->
+        <section class="dashboard section" id="dashboard" hidden>
+
+            <div class="dashboard-head">
+
+                <div>
+
+                    <p class="eyebrow">FARMER DASHBOARD</p>
+
+                    <h2>
+                        Welcome,
+                        <span id="welcomeName">Farmer</span> 👋
+                    </h2>
+
+                    <p class="muted" id="welcomePlace"></p>
+
+                </div>
+
+                <div class="status-pill">
+                    ● Account verified
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Crops</p>
+                        <h2 id="totalCrops">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Farm Area</p>
+                        <h2>
+                            <span id="totalArea">0</span> Acres
+                        </h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Growing Crops</p>
+                        <h2 id="growingCrops">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Harvested Crops</p>
+                        <h2 id="harvestedCrops">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending Tasks</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- CROP MANAGEMENT -->
+                <section class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <p class="eyebrow">MY FARM</p>
+                            <h3>Crop details</h3>
+                        </div>
+
+                        <span class="panel-icon">🌱</span>
+
+                    </div>
+
+                    <form id="cropForm" class="compact-form">
+
+                        <label>
+                            Crop name
+
+                            <input
+                                id="cropName"
+                                type="text"
+                                required
+                                placeholder="e.g. Wheat"
+                            >
+                        </label>
+
+                        <div class="two-col">
+
+                            <label>
+                                Farm area (acres)
+
+                                <input
+                                    id="cropArea"
+                                    type="number"
+                                    min="0.1"
+                                    step="0.1"
+                                    required
+                                    placeholder="e.g. 2"
+                                >
+                            </label>
+
+                            <label>
+                                Sowing date
+
+                                <input
+                                    id="sowingDate"
+                                    type="date"
+                                    required
+                                >
+                            </label>
+
+                        </div>
+
+                        <label>
+                            Expected harvest date
+
+                            <input
+                                id="harvestDate"
+                                type="date"
+                            >
+                        </label>
+
+                        <label>
+                            Crop Status
+
+                            <select id="cropStatus" required>
+                                <option value="Planted">Planted</option>
+                                <option value="Growing">Growing</option>
+                                <option value="Ready to Harvest">Ready to Harvest</option>
+                                <option value="Harvested">Harvested</option>
+                            </select>
+                        </label>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save Crop
+                        </button>
+
+                    </form>
+
+                    <div id="cropList" class="item-list">
+                        <p class="empty">
+                            No crop added yet. Add your first crop above.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- WEATHER SECTION -->
+                <section class="panel" id="weather">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <p class="eyebrow">PLAN YOUR DAY</p>
+                            <h3>Weather Information</h3>
+                        </div>
+
+                        <span class="panel-icon">🌤️</span>
+
+                    </div>
+
+                    <label>
+                        City
+
+                        <input
+                            id="weatherCity"
+                            type="text"
+                            placeholder="Enter city, e.g. Bhopal"
+                        >
+                    </label>
+
+                    <button
+                        class="btn btn-secondary"
+                        id="weatherBtn"
+                        type="button"
+                    >
+                        Show Weather
+                    </button>
+
+                    <div id="weatherResult" class="weather-result">
+
+                        <b>Weather Preview</b>
+
+                        <p class="muted">
+                            Enter a city to check weather information.
+                        </p>
+
+                    </div>
+
+                    <p class="tiny-note">
+                        Weather information is fetched using the Open-Meteo API.
+                    </p>
+
+                </section>
+
+
+                <!-- FARMING SCHEDULE -->
+                <section class="panel schedule-panel" id="schedule">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <p class="eyebrow">STAY ON TRACK</p>
+                            <h3>Farming Schedule</h3>
+                        </div>
+
+                        <span class="panel-icon">🗓️</span>
+
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+
+                        <label>
+                            Activity
+
+                            <input
+                                id="taskName"
+                                type="text"
+                                required
+                                placeholder="e.g. Water the field"
+                            >
+                        </label>
+
+                        <div class="two-col">
+
+                            <label>
+                                Due date
+
+                                <input
+                                    id="taskDate"
+                                    type="date"
+                                    required
+                                >
+                            </label>
+
+                            <label>
+                                Crop
+
+                                <select id="taskCrop">
+                                    <option value="">
+                                        General farm task
+                                    </option>
+                                </select>
+                            </label>
+
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Add to Schedule
+                        </button>
+
+                    </form>
+
+                    <div id="taskList" class="item-list">
+
+                        <p class="empty">
+                            No activities yet. Add your first task.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <b>AgriSathi</b>
+
+        <span>Helping farmers plan smarter.</span>
+
+        <small>College Project Prototype • Version 1.0</small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
